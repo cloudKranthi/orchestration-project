@@ -5,5 +5,6 @@ public enum OAuthStatus {
     PENDING,
     EXPIRED,
     REVOKED,
-    SUSPENED
+    SUSPENED,
+    RETRY_FAILED
 }

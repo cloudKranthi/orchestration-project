@@ -1,29 +1,29 @@
 package com.example.workflow.model;
 
-import org.springframework.beans.factory.annotation.Value;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
+@Getter
+@Setter
+@Table(name="oauth_provider_config")
 public class OAuthProviderConfig extends BaseEntity {
-    @JoinColumn(name="user_id",nullable=false)
-    @ManyToOne(fetch=FetchType.LAZY,optional=false)
-    public UserEntity user;
+    
     @Column(name="provider",nullable=false,unique=true)
     public String provider;
-    @Column(name="clientid")
+    @Column(name="clientid",nullable=false)
     public String clientId;
-    @Column(name="clientsecret")
+    @Column(name="clientsecret",nullable=false)
     public String clientSecret;
-    @Column(name="authorizationurl")
-    public String authorizationUrl;
-    @Column(name="redirecturl")
+
+    @Column(name="redirecturl",nullable=false,length=500)
     public String redirectUrl;
-    @Column(name="tokenurl")
+    @Column(name="tokenurl",nullable = false,length=500)
     public String tokenUrl;
   
 }
